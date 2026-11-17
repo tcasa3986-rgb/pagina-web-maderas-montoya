@@ -1224,6 +1224,7 @@ function TallerFooter() {
       <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', justifyContent: 'space-between', alignItems: isMobile ? 'flex-start' : 'center', gap: 8, paddingTop: 20, borderTop: `1px solid ${tallerTheme.line2}`, fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: tallerTheme.muted, letterSpacing: '0.05em' }}>
         <div>© 2026 Maderas Montoya · Todos los derechos reservados</div>
         <div>Soacha · Cundinamarca · Colombia</div>
+        <div>Sitio desarrollado por <a href="https://aicompanyco.com/" style={{ color: 'inherit', textDecoration: 'underline' }}>AI Company CO</a></div>
       </div>
     </footer>
   );
