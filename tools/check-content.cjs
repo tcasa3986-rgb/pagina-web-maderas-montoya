@@ -7,8 +7,8 @@ const pages = [...fs.readdirSync('.').filter(f => f.endsWith('.html')), ...blog]
 const digest = () => crypto.createHash('sha256').update(pages.map(f => fs.readFileSync(f)).join('')).digest('hex');
 for (const file of pages) {
   const html = fs.readFileSync(file, 'utf8');
-  assert.equal(html.split('href="/cotizar.css?v=15"').length, 2, file + ': CSS once');
-  assert.equal(html.split('src="/cotizar.js?v=15"').length, 2, file + ': JS once');
+  assert.equal(html.split('href="/cotizar.css?v=16"').length, 2, file + ': CSS once');
+  assert.equal(html.split('src="/cotizar.js?v=16"').length, 2, file + ': JS once');
   if (file.startsWith('blog/')) assert.equal(html.split('<!-- mm-cta-blog -->').length, 2, file + ': CTA once');
 }
 const before = digest();

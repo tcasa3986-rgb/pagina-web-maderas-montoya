@@ -1,3 +1,9 @@
+// Fotos por tamaño: WebP a 480 y 960 px (las genera tools/optimizar-imagenes.cjs).
+function mmImg(path) {
+  const base = String(path).replace(/\.[a-z0-9]+$/i, '');
+  return { src: base + '-960.webp', srcSet: base + '-480.webp 480w, ' + base + '-960.webp 960w' };
+}
+
 // Shared data + placeholder SVG helpers for Maderas Montoya rediseño
 
 const MM_CLIENTES = [
@@ -149,7 +155,7 @@ function Placeholder({ label, aspect = '16/9', tone = 'warm', className = '', st
 // Logo de Maderas Montoya - versión simple (dos formas geométricas)
 function MMMark({ size = 40, color = 'currentColor' }) {
   return (
-    <img src="img/logo.png" alt="Maderas Montoya" width={size} height={size} style={{ display: 'block', objectFit: 'contain' }} />
+    <img src="img/logo-192.webp" alt="Maderas Montoya" width={size} height={size} decoding="async" style={{ display: 'block', objectFit: 'contain' }} />
   );
 }
 

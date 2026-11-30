@@ -53,7 +53,7 @@ for (const d of definitions) {
 <title>${d.title}</title><meta name="description" content="${d.description}">
 <link rel="canonical" href="${url}"><meta property="og:title" content="${d.title}"><meta property="og:description" content="${d.description}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:image" content="${base}img/equipo.jpeg">
 <link rel="icon" href="/img/favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/cotizar.css?v=15"><script defer src="/cotizar.js?v=15"></script>
+<link rel="stylesheet" href="/blog/blog.css"><link rel="stylesheet" href="/cotizar.css?v=16"><script defer src="/cotizar.js?v=16"></script>
 <script type="application/ld+json">${JSON.stringify(schema, null, 2)}</script>
 </head><body>${nav}
 <div class="mm-crumbs"><a href="/">Inicio</a> / ${d.title}</div>

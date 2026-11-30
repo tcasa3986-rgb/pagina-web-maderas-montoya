@@ -160,17 +160,20 @@ function TallerNav() {
 function TallerHero() {
   const { isMobile } = useBreakpoint();
   return (
-    <section id="nosotros" data-reveal style={{ background: 'transparent', padding: isMobile ? '32px 16px 24px' : '80px 56px 40px', position: 'relative', zIndex: 2, color: '#f5ede0' }}>
+    <section id="nosotros" style={{ background: 'transparent', padding: isMobile ? '32px 16px 24px' : '80px 56px 40px', position: 'relative', zIndex: 2, color: '#f5ede0' }}>
       <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : '1.15fr 1fr', gap: isMobile ? 0 : 56, alignItems: 'end' }}>
         <div>
           <TallerBadge n="01 —" label={isMobile ? 'Soacha · Bogotá' : 'Estibas · Soacha · Bogotá · Cundinamarca'} />
           <h1 style={{
             fontFamily: 'Fraunces, serif', fontWeight: 400,
-            fontSize: isMobile ? 44 : 92, lineHeight: isMobile ? 1.05 : 0.94, letterSpacing: '-0.035em',
-            color: tallerTheme.ink, margin: isMobile ? '16px 0 16px' : '28px 0 28px',
+            fontSize: isMobile ? 38 : 66, lineHeight: isMobile ? 1.08 : 1.02, letterSpacing: '-0.03em',
+            color: tallerTheme.ink, margin: isMobile ? '16px 0 14px' : '28px 0 20px',
           }}>
-            Recolectamos, <em style={{ fontStyle: 'italic', color: tallerTheme.accent2 }}>reutilizamos</em> y aprovechamos la madera industrial.
+            Reparación y venta de <em style={{ fontStyle: 'italic', color: tallerTheme.accent2 }}>estibas de madera</em> en Soacha y Bogotá
           </h1>
+          <p style={{ fontFamily: 'Fraunces, serif', fontStyle: 'italic', fontSize: isMobile ? 20 : 26, lineHeight: 1.25, color: tallerTheme.accent2, margin: '0 0 18px', maxWidth: 560 }}>
+            Recolectamos, reutilizamos y aprovechamos la madera industrial.
+          </p>
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: isMobile ? 15 : 18, lineHeight: 1.55, color: tallerTheme.ink2, maxWidth: 560, margin: 0 }}>
             Empresa colombiana que opera bajo la <strong style={{ color: tallerTheme.ink }}>normatividad ambiental vigente</strong>. Compra, venta y reparación in-situ de estibas de madera en Soacha, Bogotá y Cundinamarca.
           </p>
@@ -183,7 +186,7 @@ function TallerHero() {
         {!isMobile && (
           <div style={{ position: 'relative' }}>
             <div style={{ aspectRatio: '4/5', position: 'relative', overflow: 'hidden', border: `1px solid ${tallerTheme.line}` }}>
-              <video autoPlay muted loop playsInline src="video/hero-card.mp4" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <video autoPlay muted loop playsInline preload="none" poster="video/hero-card-poster.jpg" src="video/hero-card.mp4" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,17,15,0.15) 0%, rgba(20,17,15,0.55) 100%)', pointerEvents: 'none' }} />
               <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: tallerTheme.ink, letterSpacing: '0.1em', textTransform: 'uppercase', position: 'absolute', top: 16, left: 16, opacity: 0.85 }}>● EN VIVO · BODEGA</div>
               <div style={{ position: 'absolute', bottom: 24, left: 24, right: 24 }}>
@@ -340,7 +343,7 @@ function TallerServicios() {
               <div style={{ aspectRatio: '16/11', overflow: 'hidden', position: 'relative' }}>
                 <img
                   className="mm-img-zoom"
-                  src="img/reparacion.jpeg"
+                  {...mmImg('img/reparacion')} sizes="(max-width: 768px) 100vw, 420px" loading="lazy" decoding="async"
                   alt="Reparación in-situ de estibas con clavadora neumática"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'saturate(1.05) contrast(1.05)' }}
                 />
@@ -349,7 +352,7 @@ function TallerServicios() {
               <div style={{ aspectRatio: '16/11', overflow: 'hidden', position: 'relative' }}>
                 <img
                   className="mm-img-zoom"
-                  src="img/compra-venta.jpeg"
+                  {...mmImg('img/compra-venta')} sizes="(max-width: 768px) 100vw, 420px" loading="lazy" decoding="async"
                   alt="Bodega con estibas de madera apiladas — compra y venta"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'saturate(1.05) contrast(1.05)' }}
                 />
@@ -358,7 +361,7 @@ function TallerServicios() {
               <div style={{ aspectRatio: '16/11', overflow: 'hidden', position: 'relative' }}>
                 <img
                   className="mm-img-zoom"
-                  src="img/recoleccion.jpeg"
+                  {...mmImg('img/recoleccion')} sizes="(max-width: 768px) 100vw, 420px" loading="lazy" decoding="async"
                   alt="Camión cargado con estibas — servicio de recolección total"
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'saturate(1.05) contrast(1.05)' }}
                 />
@@ -480,13 +483,11 @@ function TallerProductos() {
               <div style={{ aspectRatio: '4/3', overflow: 'hidden', background: tallerTheme.bg2, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                 {p.imgFit === 'cover' ? (
                   <picture style={{ width: '100%', height: '100%', display: 'block' }}>
-                    {p.webp && <source srcSet={p.webp} type="image/webp" />}
-                    <img className="mm-img-zoom" src={p.img} alt={p.alt || p.nombre} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                                        <img className="mm-img-zoom" {...mmImg(p.webp || p.img)} sizes="(max-width: 768px) 100vw, 420px" alt={p.alt || p.nombre} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </picture>
                 ) : (
                   <picture style={{ width: '100%', height: '100%', display: 'block' }}>
-                    {p.webp && <source srcSet={p.webp} type="image/webp" />}
-                    <img className="mm-img-zoom" src={p.img} alt={p.alt || p.nombre} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', padding: '6%', boxSizing: 'border-box' }} />
+                                        <img className="mm-img-zoom" {...mmImg(p.webp || p.img)} sizes="(max-width: 768px) 100vw, 420px" alt={p.alt || p.nombre} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'contain', display: 'block', padding: '6%', boxSizing: 'border-box' }} />
                   </picture>
                 )}
               </div>
@@ -715,7 +716,7 @@ function TallerImpacto() {
 
       <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: 48 }}>
         <div style={{ aspectRatio: '5/4', overflow: 'hidden', background: tallerTheme.bg3 }}>
-          <img src="img/recoleccion-camion.jpeg" alt="Recolección de madera para segunda vida" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+          <img {...mmImg('img/recoleccion-camion')} sizes="(max-width: 768px) 100vw, 640px" alt="Recolección de madera para segunda vida" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 1, background: tallerTheme.line2 }}>
           {[
@@ -780,7 +781,7 @@ function TallerBodegaTour() {
 function TallerBlog() {
   const articulos = [
     { cat: 'Mantenimiento', t: '7 señales de que tus estibas necesitan reparación urgente', read: '5 min', img: 'img/blog-senales.jpeg', webp: 'img/blog-senales.webp', url: 'blog/7-senales-estibas-reparacion.html' },
-    { cat: 'Sostenibilidad', t: 'Economía circular aplicada: cómo una empresa redujo cerca del 40% sus costos', read: '8 min', img: 'img/blog-economia.jpg', url: 'blog/economia-circular-estibas.html' },
+    { cat: 'Sostenibilidad', t: 'Economía circular aplicada a las estibas de madera', read: '8 min', img: 'img/blog-economia.jpg', url: 'blog/economia-circular-estibas.html' },
     { cat: 'Logística', t: 'Tipo Norma vs Tráfico Liviano: guía definitiva para bodegas', read: '6 min', img: 'img/blog-diferencias.jpeg', webp: 'img/blog-diferencias.webp', url: 'blog/tipo-norma-vs-trafico-liviano.html' },
     { cat: 'Técnico', t: 'Por qué el pino es la mejor madera para estibas (ciencia y oficio)', read: '4 min', img: 'img/blog-pino.jpeg', webp: 'img/blog-pino.webp', url: 'blog/pino-mejor-madera-estibas.html' },
     { cat: 'Logística', t: 'Reparación in-situ vs taller: cuál conviene para tu bodega', read: '7 min', img: 'img/blog-senales.jpeg', webp: 'img/blog-senales.webp', url: 'blog/reparacion-in-situ-vs-taller.html' },
@@ -824,8 +825,7 @@ function TallerBlog() {
               {a.img ? (
                 <div style={{ aspectRatio: '4/3', overflow: 'hidden', background: tallerTheme.bg3 }}>
                   <picture style={{ width: '100%', height: '100%', display: 'block' }}>
-                    {a.webp && <source srcSet={a.webp} type="image/webp" />}
-                    <img className="mm-img-zoom" src={a.img} alt={a.t} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                                        <img className="mm-img-zoom" {...mmImg(a.webp || a.img)} sizes="(max-width: 768px) 100vw, 420px" alt={a.t} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                   </picture>
                 </div>
               ) : (
@@ -848,8 +848,7 @@ function TallerBlog() {
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: `1px solid ${tallerTheme.line2}` }}>
               {a.img ? (
                 <picture style={{ flexShrink: 0, width: 72, height: 72, display: 'block', overflow: 'hidden', borderRadius: 2 }}>
-                  {a.webp && <source srcSet={a.webp} type="image/webp" />}
-                  <img src={a.img} alt={a.t} loading="lazy" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+                                    <img {...mmImg(a.webp || a.img)} sizes="72px" alt={a.t} loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
                 </picture>
               ) : (
                 <div style={{ flexShrink: 0, width: 72, height: 72, background: tallerTheme.bg3 }} />
@@ -947,7 +946,7 @@ function TallerEquipo() {
         {!isMobile && (
           <div style={{ position: 'relative' }}>
             <div style={{ aspectRatio: '4/3', overflow: 'hidden', position: 'relative', border: `1px solid ${tallerTheme.line}` }}>
-              <img src="img/equipo.jpeg" alt="Equipo Maderas Montoya en bodega" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <img {...mmImg('img/equipo')} sizes="(max-width: 768px) 100vw, 600px" alt="Equipo Maderas Montoya en bodega" loading="lazy" decoding="async" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 60%, rgba(20,17,15,0.55) 100%)' }} />
             </div>
             <div style={{ position: 'absolute', bottom: 24, left: 24, background: tallerTheme.bg, padding: '14px 20px', fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: tallerTheme.accent, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Equipo Montoya · Soacha</div>
@@ -966,7 +965,7 @@ function TallerEquipo() {
           {/* Imagen compacta en móvil */}
           {isMobile && (
             <div style={{ position: 'relative', marginBottom: 24, border: `1px solid ${tallerTheme.line}`, overflow: 'hidden' }}>
-              <img src="img/equipo.jpeg" alt="Equipo Maderas Montoya" style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }} />
+              <img {...mmImg('img/equipo')} sizes="100vw" alt="Equipo Maderas Montoya" loading="lazy" decoding="async" style={{ width: '100%', aspectRatio: '16/9', objectFit: 'cover', display: 'block' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, transparent 50%, rgba(20,17,15,0.6) 100%)' }} />
               <div style={{ position: 'absolute', bottom: 12, left: 14, fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: tallerTheme.accent, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Equipo Montoya · Soacha</div>
             </div>

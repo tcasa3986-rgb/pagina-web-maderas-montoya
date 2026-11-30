@@ -1,2 +1,17 @@
-/*.jsx
+# Archivos con versión en la dirección (?v=): un año, inmutables. Si cambian, se sube el número.
+/site.js
   Cache-Control: public, max-age=31536000, immutable
+/cotizar.js
+  Cache-Control: public, max-age=31536000, immutable
+/cotizar.css
+  Cache-Control: public, max-age=31536000, immutable
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+# Fotos y videos: una semana (los nombres no llevan versión).
+/img/*
+  Cache-Control: public, max-age=604800
+/video/*
+  Cache-Control: public, max-age=604800
+# El HTML siempre se revalida para ver los cambios al instante.
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate
