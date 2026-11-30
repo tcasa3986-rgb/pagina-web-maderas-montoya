@@ -110,20 +110,16 @@ function TallerNav() {
         {/* Acciones */}
         <div style={{ display: 'flex', gap: isMobile ? 8 : 14, alignItems: 'center' }}>
           {!isMobile && (
-            <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: scrolled ? tallerTheme.muted : '#5a4e40', transition: 'color 0.35s' }}>301 630 2712</span>
+            <a href="tel:+573016302712" style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: scrolled ? tallerTheme.muted : '#5a4e40', transition: 'color 0.35s' }}>301 630 2712</a>
           )}
           {!isMobile && (
-            <a href="tel:3016302712" style={{ textDecoration: 'none' }}>
-              <button style={{ background: tallerTheme.accent, color: '#14110f', border: 'none', padding: scrolled ? '10px 18px' : '13px 22px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer', letterSpacing: '0.01em', transition: 'padding 0.35s' }}>Cotizar ahora →</button>
-            </a>
+            <button onClick={() => { setMenuOpen(false); window.mmCotizar({ origen: 'encabezado' }); }} style={{ background: tallerTheme.accent, color: '#14110f', border: 'none', padding: scrolled ? '10px 18px' : '13px 22px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer', letterSpacing: '0.01em', transition: 'padding 0.35s' }}>Cotizar ahora →</button>
           )}
 
           {/* Móvil: botón Cotizar + hamburguesa */}
           {isMobile && (
             <>
-              <a href="https://wa.me/573016302712" style={{ textDecoration: 'none' }}>
-                <button style={{ background: tallerTheme.accent, color: '#14110f', border: 'none', padding: '9px 14px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>Cotizar →</button>
-              </a>
+              <button onClick={() => { setMenuOpen(false); window.mmCotizar({ origen: 'encabezado' }); }} style={{ background: tallerTheme.accent, color: '#14110f', border: 'none', padding: '9px 14px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 12, cursor: 'pointer' }}>Cotizar →</button>
               <button
                 onClick={() => setMenuOpen(o => !o)}
                 style={{ background: 'transparent', border: `1px solid ${scrolled ? tallerTheme.line : 'rgba(26,23,20,0.2)'}`, padding: '8px 10px', cursor: 'pointer', display: 'flex', flexDirection: 'column', gap: 5, alignItems: 'center', justifyContent: 'center' }}
@@ -152,12 +148,8 @@ function TallerNav() {
             </a>
           ))}
           <div style={{ padding: '20px 20px 0', display: 'flex', gap: 10 }}>
-            <a href="tel:3016302712" style={{ flex: 1, textDecoration: 'none' }}>
-              <button style={{ width: '100%', background: 'transparent', color: tallerTheme.ink, border: `1px solid ${tallerTheme.line}`, padding: '13px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>☎ 301 630 2712</button>
-            </a>
-            <a href="https://wa.me/573016302712" style={{ flex: 1, textDecoration: 'none' }}>
-              <button style={{ width: '100%', background: tallerTheme.accent, color: '#14110f', border: 'none', padding: '13px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>WhatsApp →</button>
-            </a>
+            <a href="tel:+573016302712" style={{ flex: 1, justifyContent: 'center', textDecoration: 'none', color: tallerTheme.ink, border: `1px solid ${tallerTheme.line}`, padding: '13px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13 }}>☎ Llamar</a>
+            <button onClick={() => { setMenuOpen(false); window.mmCotizar({ origen: 'encabezado' }); }} style={{ flex: 1, background: tallerTheme.accent, color: '#14110f', border: 'none', padding: '13px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>Cotizar</button>
           </div>
         </div>
       )}
@@ -183,8 +175,8 @@ function TallerHero() {
             Empresa colombiana que opera bajo la <strong style={{ color: tallerTheme.ink }}>normatividad ambiental vigente</strong>. Compra, venta y reparación in-situ de estibas de madera en Soacha, Bogotá y Cundinamarca.
           </p>
           <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: isMobile ? 10 : 16, marginTop: isMobile ? 24 : 40 }}>
-            <button className="mm-btn-press" style={{ background: tallerTheme.accent, color: tallerTheme.bg, border: 'none', padding: isMobile ? '16px' : '18px 32px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: isMobile ? 14 : 15, cursor: 'pointer' }}>Solicitar cotización →</button>
-            <button className="mm-btn-press" style={{ background: 'transparent', color: tallerTheme.ink, border: `1px solid ${tallerTheme.line}`, padding: isMobile ? '16px' : '18px 32px', fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: isMobile ? 14 : 15, cursor: 'pointer' }}>Ver productos</button>
+            <button onClick={() => window.mmCotizar({ origen: 'hero' })} className="mm-btn-press" style={{ background: tallerTheme.accent, color: tallerTheme.bg, border: 'none', padding: isMobile ? '16px' : '18px 32px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: isMobile ? 14 : 15, cursor: 'pointer' }}>Cotizar →</button>
+            <a href="#productos" className="mm-btn-press" style={{ background: 'transparent', color: tallerTheme.ink, border: `1px solid ${tallerTheme.line}`, padding: isMobile ? '16px' : '18px 32px', fontFamily: 'Inter, sans-serif', fontWeight: 500, fontSize: isMobile ? 14 : 15, cursor: 'pointer' }}>Ver productos</a>
           </div>
         </div>
 
@@ -457,7 +449,7 @@ function TallerCalculadora() {
             </div>
           </div>
 
-          <button className="mm-btn-press" style={{
+          <button onClick={() => window.mmCotizar({ servicio: 'reparacion', cantidad, nota: `Calculadora: ${cantidad} estibas; precio nueva: $${precioNueva.toLocaleString('es-CO')}; ahorro estimado por ciclo: $${ahorroTotal.toLocaleString('es-CO')}; por estiba: $${ahorroPorEstiba.toLocaleString('es-CO')}; anual: $${ahorroAnual.toLocaleString('es-CO')}. Estimación sujeta a evaluación del inventario.`, origen: 'calculadora' })} className="mm-btn-press" style={{
             width: '100%', background: tallerTheme.accent, color: tallerTheme.bg, border: 'none',
             padding: '18px 24px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 15, cursor: 'pointer',
           }}>Cotizar con estos números →</button>
@@ -530,8 +522,7 @@ function TallerProductos() {
               </div>
 
               <div style={{ display: 'flex', gap: 10, marginTop: 24 }}>
-                <button className="mm-btn-press" style={{ flex: 1, background: tallerTheme.accent, color: tallerTheme.bg, border: 'none', padding: '14px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>Solicitar precio</button>
-                <button className="mm-btn-press" style={{ background: 'transparent', color: tallerTheme.ink, border: `1px solid ${tallerTheme.line}`, padding: '14px 16px', fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer' }}>Ficha PDF</button>
+                <button onClick={() => window.mmCotizar({ servicio: 'venta', nota: `Producto: ${p.nombre}`, origen: 'producto' })} className="mm-btn-press" style={{ flex: 1, background: tallerTheme.accent, color: tallerTheme.bg, border: 'none', padding: '14px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 13, cursor: 'pointer' }}>Cotizar</button>
               </div>
             </div>
           </div>
@@ -621,12 +612,7 @@ function TallerCotizador() {
     },
   ];
 
-  const waMessage = encodeURIComponent(
-    `Hola Maderas Montoya. Quiero cotizar:\n` +
-    `• Servicio: ${data.servicio || '—'}\n` +
-    `• Tipo: ${data.tipo || '—'}\n` +
-    `• Cantidad: ${data.cantidad || '—'}`
-  );
+
 
   return (
     <section data-reveal style={{ background: 'rgba(28,24,20,0.85)', padding: '120px 56px', borderTop: `1px solid ${tallerTheme.line2}` }}>
@@ -634,10 +620,10 @@ function TallerCotizador() {
         <div>
           <TallerBadge n="06 —" label="Cotizador" />
           <h2 style={{ fontFamily: 'Fraunces, serif', fontWeight: 400, fontSize: 64, lineHeight: 0.95, letterSpacing: '-0.03em', color: tallerTheme.ink, margin: '20px 0 24px' }}>
-            Tres preguntas. <em style={{ color: tallerTheme.accent2 }}>WhatsApp</em> directo.
+            Tres preguntas. <em style={{ color: tallerTheme.accent2 }}>Tu cotización.</em>
           </h2>
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 17, lineHeight: 1.55, color: tallerTheme.ink2 }}>
-            Sin formularios largos. Responde tres preguntas y te abrimos WhatsApp con la persona que toma decisiones — no un bot.
+            Responde tres preguntas y déjanos tus datos para continuar por WhatsApp o llamada.
           </p>
           <div style={{ marginTop: 40, padding: 24, border: `1px solid ${tallerTheme.line}`, display: 'flex', gap: 16, alignItems: 'center' }}>
             <div style={{ width: 48, height: 48, background: tallerTheme.accent, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Fraunces, serif', fontSize: 22, color: tallerTheme.bg }}>CG</div>
@@ -699,11 +685,11 @@ function TallerCotizador() {
                   </div>
                 ))}
               </div>
-              <a href={`https://wa.me/573016302712?text=${waMessage}`} target="_blank" style={{
-                display: 'block', textAlign: 'center', background: '#25d366', color: '#0f2b17',
+              <button onClick={() => window.mmCotizar({ servicio: window.mmServicio(data.servicio), cantidad: data.cantidad, nota: `Tipo: ${data.tipo}`, origen: 'cotizador paso a paso' })} style={{
+                display: 'block', width: '100%', textAlign: 'center', background: tallerTheme.accent, color: tallerTheme.bg,
                 border: 'none', padding: '20px 24px', fontFamily: 'Inter, sans-serif', fontWeight: 700, fontSize: 16,
                 textDecoration: 'none', marginBottom: 12,
-              }}>Abrir WhatsApp con César →</a>
+              }}>Cotizar →</button>
               <button onClick={() => { setStep(0); setData({ tipo: '', cantidad: '', servicio: '', empresa: '' }); }} style={{
                 width: '100%', background: 'transparent', color: tallerTheme.ink2, border: `1px solid ${tallerTheme.line}`,
                 padding: '14px', fontFamily: 'Inter, sans-serif', fontSize: 13, cursor: 'pointer',
@@ -1006,11 +992,10 @@ function TallerEquipo() {
 }
 
 function TallerFormLargo() {
-  const GHL_WEBHOOK = 'https://services.leadconnectorhq.com/hooks/pPGVXzQYwQIgJ2l9y9hA/webhook-trigger/a62df01f-62d8-4e8b-9144-799025ec24ea';
   const [sent, setSent] = React.useState(false);
   const [sending, setSending] = React.useState(false);
   const [error, setError] = React.useState('');
-  const [fields, setFields] = React.useState({ nombre: '', empresa: '', cargo: '', email: '', telefono: '', servicio: 'Reparación de estibas', mensaje: '' });
+  const [fields, setFields] = React.useState({ nombre: '', empresa: '', cargo: '', email: '', telefono: '', servicio: 'Reparación de estibas', mensaje: '', ciudad: '', cantidad: '', sitio_web: '' });
 
   const set = k => e => setFields(f => ({ ...f, [k]: e.target.value }));
 
@@ -1019,24 +1004,10 @@ function TallerFormLargo() {
     setSending(true);
     setError('');
     try {
-      await fetch(GHL_WEBHOOK, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: fields.nombre.split(' ')[0],
-          lastName: fields.nombre.split(' ').slice(1).join(' ') || '-',
-          name: fields.nombre,
-          email: fields.email,
-          phone: fields.telefono,
-          companyName: fields.empresa || 'No especificada',
-          description: `Cargo: ${fields.cargo || 'No especificado'}\nServicio: ${fields.servicio}\nMensaje: ${fields.mensaje}`,
-          tags: ['web-formulario'],
-          source: 'Formulario Web maderasmontoyaa.com',
-        }),
-      });
+      await window.mmEnviarCotizacion({ ...fields, servicio: window.mmServicio(fields.servicio), canal: 'llamada', mensaje: [fields.mensaje, fields.cargo ? 'Cargo: ' + fields.cargo : ''].filter(Boolean).join('\n') });
       setSent(true);
-    } catch {
-      setError('Error al enviar. Escríbenos por WhatsApp al 301 630 2712.');
+    } catch (error) {
+      setError(error.message);
     } finally {
       setSending(false);
     }
@@ -1076,46 +1047,50 @@ function TallerFormLargo() {
         <div style={{ background: tallerTheme.bg2, padding: 48, border: `1px solid ${tallerTheme.line2}` }}>
           {!sent ? (
             <form onSubmit={handleSubmit}>
+              <div className="mm-quote-trap" aria-hidden="true"><label htmlFor="largo-sitio">Sitio web</label><input id="largo-sitio" tabIndex="-1" autoComplete="off" value={fields.sitio_web} onChange={set('sitio_web')} /></div>
+              <div style={{ marginBottom: 20 }}><label htmlFor="largo-ciudad" style={labelStyle}>Ciudad *</label><input id="largo-ciudad" required value={fields.ciudad} onChange={set('ciudad')} style={inputStyle} /></div>
+              <div style={{ marginBottom: 20 }}><label htmlFor="largo-cantidad" style={labelStyle}>Cantidad aproximada</label><input id="largo-cantidad" value={fields.cantidad} onChange={set('cantidad')} style={inputStyle} /></div>
               <div style={{ marginBottom: 20 }}>
-                <label style={labelStyle}>Nombre completo *</label>
-                <input type="text" required value={fields.nombre} onChange={set('nombre')} style={inputStyle} onFocus={focus} onBlur={blur} />
+                <label htmlFor="largo-nombre" style={labelStyle}>Nombre completo *</label>
+                <input id="largo-nombre" type="text" required value={fields.nombre} onChange={set('nombre')} style={inputStyle} onFocus={focus} onBlur={blur} />
               </div>
               <div style={{ marginBottom: 20 }}>
-                <label style={labelStyle}>Empresa</label>
-                <input type="text" value={fields.empresa} onChange={set('empresa')} style={inputStyle} onFocus={focus} onBlur={blur} />
+                <label htmlFor="largo-empresa" style={labelStyle}>Empresa</label>
+                <input id="largo-empresa" type="text" value={fields.empresa} onChange={set('empresa')} style={inputStyle} onFocus={focus} onBlur={blur} />
               </div>
               <div style={{ marginBottom: 20 }}>
-                <label style={labelStyle}>Cargo</label>
-                <input type="text" value={fields.cargo} onChange={set('cargo')} style={inputStyle} onFocus={focus} onBlur={blur} />
+                <label htmlFor="largo-cargo" style={labelStyle}>Cargo</label>
+                <input id="largo-cargo" type="text" value={fields.cargo} onChange={set('cargo')} style={inputStyle} onFocus={focus} onBlur={blur} />
               </div>
               <div style={{ marginBottom: 20 }}>
-                <label style={labelStyle}>Correo electrónico *</label>
-                <input type="email" required value={fields.email} onChange={set('email')} style={inputStyle} onFocus={focus} onBlur={blur} />
+                <label htmlFor="largo-email" style={labelStyle}>Correo electrónico *</label>
+                <input id="largo-email" type="email" required value={fields.email} onChange={set('email')} style={inputStyle} onFocus={focus} onBlur={blur} />
               </div>
               <div style={{ marginBottom: 20 }}>
-                <label style={labelStyle}>Teléfono / WhatsApp *</label>
-                <input type="tel" required value={fields.telefono} onChange={set('telefono')} style={inputStyle} onFocus={focus} onBlur={blur} />
+                <label htmlFor="largo-telefono" style={labelStyle}>Teléfono / WhatsApp *</label>
+                <input id="largo-telefono" type="tel" inputMode="tel" minLength="7" required value={fields.telefono} onChange={set('telefono')} style={inputStyle} onFocus={focus} onBlur={blur} />
               </div>
               <div style={{ marginBottom: 20 }}>
-                <label style={labelStyle}>Tipo de servicio</label>
-                <select value={fields.servicio} onChange={set('servicio')} style={inputStyle} onFocus={focus} onBlur={blur}>
+                <label htmlFor="largo-servicio" style={labelStyle}>Tipo de servicio</label>
+                <select id="largo-servicio" value={fields.servicio} onChange={set('servicio')} style={inputStyle} onFocus={focus} onBlur={blur}>
                   <option>Reparación de estibas</option>
                   <option>Compra de estibas nuevas/usadas</option>
                   <option>Venta de estibas</option>
+                  <option>Fabricación a medida</option>
                   <option>Recolección de madera en desuso</option>
                   <option>Contrato de mantenimiento mensual</option>
                   <option>Varios servicios / no estoy seguro</option>
                 </select>
               </div>
               <div style={{ marginBottom: 28 }}>
-                <label style={labelStyle}>Mensaje * — cuéntanos tu necesidad</label>
-                <textarea required rows="5" value={fields.mensaje} onChange={set('mensaje')} style={{ ...inputStyle, resize: 'vertical' }} onFocus={focus} onBlur={blur} placeholder="Ej: Tenemos 500 estibas Tipo Norma en planta que necesitan evaluación..." />
+                <label htmlFor="largo-mensaje" style={labelStyle}>Mensaje * — cuéntanos tu necesidad</label>
+                <textarea id="largo-mensaje" required rows="5" value={fields.mensaje} onChange={set('mensaje')} style={{ ...inputStyle, resize: 'vertical' }} onFocus={focus} onBlur={blur} placeholder="Ej: Tenemos 500 estibas Tipo Norma en planta que necesitan evaluación..." />
               </div>
 
-              {error && <div style={{ fontFamily: 'Inter, sans-serif', fontSize: 13, color: '#e05c5c', marginBottom: 16 }}>{error}</div>}
+              {error && <div role="alert" style={{ fontFamily: 'Inter, sans-serif', fontSize: 13, color: '#e05c5c', marginBottom: 16 }}>{error} <a href={window.mmWhatsAppURL(fields)} target="_blank" rel="noopener" style={{ color: tallerTheme.accent2 }}>Abrir WhatsApp</a></div>}
 
               <button type="submit" disabled={sending} className="mm-btn-press" style={{ width: '100%', background: sending ? tallerTheme.bg3 : tallerTheme.accent, color: sending ? tallerTheme.muted : tallerTheme.bg, border: 'none', padding: '20px', fontFamily: 'Inter, sans-serif', fontWeight: 600, fontSize: 15, cursor: sending ? 'not-allowed' : 'pointer' }}>
-                {sending ? 'Enviando...' : 'Enviar mensaje →'}
+                {sending ? 'Enviando...' : 'Cotizar →'}
               </button>
               <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 10, color: tallerTheme.muted, marginTop: 16, letterSpacing: '0.05em', lineHeight: 1.5 }}>
                 * Al enviar aceptas la política de tratamiento de datos. Nunca compartimos tu información.
@@ -1125,7 +1100,7 @@ function TallerFormLargo() {
             <div style={{ textAlign: 'center', padding: '60px 20px' }}>
               <div style={{ width: 72, height: 72, borderRadius: '50%', background: tallerTheme.accent, color: tallerTheme.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Fraunces, serif', fontSize: 36, margin: '0 auto 24px' }}>✓</div>
               <h3 style={{ fontFamily: 'Fraunces, serif', fontWeight: 400, fontSize: 36, color: tallerTheme.ink, margin: '0 0 16px', letterSpacing: '-0.02em' }}>Mensaje recibido.</h3>
-              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 15, color: tallerTheme.ink2, lineHeight: 1.6, maxWidth: 360, margin: '0 auto' }}>Te contactamos en menos de 24 horas. Si prefieres hablar ahora, escríbenos por WhatsApp al 301 630 2712.</p>
+              <p style={{ fontFamily: 'Inter, sans-serif', fontSize: 15, color: tallerTheme.ink2, lineHeight: 1.6, maxWidth: 360, margin: '0 auto' }}>{window.mmHorario()}.</p>
             </div>
           )}
         </div>
@@ -1137,7 +1112,7 @@ function TallerFormLargo() {
 function TallerWhatsAppFloat() {
   const [hover, setHover] = React.useState(false);
   return (
-    <a href="https://wa.me/573016302712?text=Hola%20Maderas%20Montoya%2C%20quiero%20cotizar"
+    <a className="mm-whatsapp-float" href="https://wa.me/573016302712?text=Hola%20Maderas%20Montoya%2C%20quiero%20cotizar"
        target="_blank" rel="noopener"
        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
        style={{
@@ -1196,9 +1171,10 @@ function TallerFooter() {
         {!isMobile && <div />}
 
         {col('Servicios', [
-          ['Reparación in-situ', '#servicios'],
-          ['Compra y venta',    '#servicios'],
-          ['Recolección total', '#servicios'],
+          ['Reparación de estibas', 'reparacion-de-estibas-bogota-soacha.html'],
+          ['Venta de estibas', 'venta-de-estibas-usadas-y-nuevas.html'],
+          ['Reciclaje de madera', 'reciclaje-de-estibas-de-madera.html'],
+          ['Fabricación a medida', 'fabricacion-de-estibas-a-medida.html'],
           ['Productos',         '#productos'],
         ])}
 

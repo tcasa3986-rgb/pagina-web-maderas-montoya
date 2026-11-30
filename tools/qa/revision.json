@@ -1,0 +1,36 @@
+{
+  "limitacion": "Chrome real a escala 1:1, con 1366×900 y 390×844. La red del entorno bloquea CDN y Google Fonts: React 18.3.1 y Babel se sirvieron desde copias locales; las capturas muestran las fuentes alternativas del navegador. Queda pendiente la revisión tipográfica con Google Fonts disponible.",
+  "capturas_revisadas": [
+    "tools/qa/inicio-1366.png",
+    "tools/qa/inicio-390.png",
+    "tools/qa/panel-201-1366.png",
+    "tools/qa/panel-400-1366.png",
+    "tools/qa/panel-390.png",
+    "tools/qa/panel-exito-390.png",
+    "tools/qa/calculadora-1366.png",
+    "tools/qa/calculadora-390.png",
+    "tools/qa/productos-390.png",
+    "tools/qa/pie-390.png",
+    "tools/qa/reparacion-de-estibas-bogota-soacha-1366.png",
+    "tools/qa/reparacion-de-estibas-bogota-soacha-390.png",
+    "tools/qa/venta-de-estibas-usadas-y-nuevas-1366.png",
+    "tools/qa/venta-de-estibas-usadas-y-nuevas-390.png",
+    "tools/qa/reciclaje-de-estibas-de-madera-1366.png",
+    "tools/qa/reciclaje-de-estibas-de-madera-390.png",
+    "tools/qa/fabricacion-de-estibas-a-medida-1366.png",
+    "tools/qa/fabricacion-de-estibas-a-medida-390.png",
+    "tools/qa/fabricacion-de-estibas-a-medida-390-cierre.png",
+    "tools/qa/reparacion-de-estibas-bogota-soacha-390-completa.png",
+    "tools/qa/fabricacion-de-estibas-a-medida-390-completa.png",
+    "tools/qa/cookies-390.png",
+    "tools/qa/cierre-blog-1366.png",
+    "tools/qa/cierre-blog-390.png"
+  ],
+  "observaciones": [
+    "Panel oscuro, contraste y jerarquía ámbar/borde conservados; hoja inferior en móvil.",
+    "Los cuatro servicios mantienen encabezado, pie y crédito AI Company CO.",
+    "El pie completo y el crédito quedan visibles al llegar al final de la página, por encima de la barra móvil.",
+    "La tabla de cookies ajusta sus columnas y texto a 390 px.",
+    "Capturas completas adicionales y listado total en tools/qa/results.json."
+  ]
+}
