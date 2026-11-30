@@ -186,7 +186,7 @@ function TallerHero() {
         {!isMobile && (
           <div style={{ position: 'relative' }}>
             <div style={{ aspectRatio: '4/5', position: 'relative', overflow: 'hidden', border: `1px solid ${tallerTheme.line}` }}>
-              <video autoPlay muted loop playsInline preload="none" poster="video/hero-card-poster.jpg" src="video/hero-card.mp4" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
+              <MMVideoDiferido src="video/hero-card.mp4" poster="video/hero-card-poster.jpg" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(20,17,15,0.15) 0%, rgba(20,17,15,0.55) 100%)', pointerEvents: 'none' }} />
               <div style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: tallerTheme.ink, letterSpacing: '0.1em', textTransform: 'uppercase', position: 'absolute', top: 16, left: 16, opacity: 0.85 }}>● EN VIVO · BODEGA</div>
               <div style={{ position: 'absolute', bottom: 24, left: 24, right: 24 }}>

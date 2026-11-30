@@ -459,3 +459,8 @@ img { max-width: 100%; display: block; }
   .mm-footer-bottom { flex-direction: column; gap: 8px; }
   .mm-meta { gap: 20px; }
 }
+
+/* Foto propia del artículo */
+.mm-article-foto { max-width: var(--max); margin: 0 auto 8px; padding: 0 32px; }
+.mm-article-foto img { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: var(--bg3); }
+@media (max-width: 720px) { .mm-article-foto { padding: 0 16px; } }

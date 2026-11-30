@@ -1,7 +1,25 @@
 // Fotos por tamaño: WebP a 480 y 960 px (las genera tools/optimizar-imagenes.cjs).
+// Las fotos originales más angostas que 960 px declaran su ancho real para que el navegador calcule bien la nitidez.
+const MM_ANCHO_REAL = { 'producto-tipo-norma': 892, 'producto-trafico-liviano': 892, 'producto-tablas': 697 };
 function mmImg(path) {
   const base = String(path).replace(/\.[a-z0-9]+$/i, '');
-  return { src: base + '-960.webp', srcSet: base + '-480.webp 480w, ' + base + '-960.webp 960w' };
+  const w = MM_ANCHO_REAL[base.split('/').pop()] || 960;
+  return { src: base + '-960.webp', srcSet: base + '-480.webp 480w, ' + base + '-960.webp ' + w + 'w' };
+}
+// Video que entra cuando la página ya cargó, y no con datos limitados, conexión 2G ni movimiento reducido.
+function MMVideoDiferido({ src, poster, style }) {
+  const ref = React.useRef(null);
+  React.useEffect(() => {
+    const v = ref.current; if (!v) return;
+    const c = navigator.connection || {};
+    if (c.saveData || /2g/.test(c.effectiveType || '') || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    const entrar = () => { v.src = src; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    if (document.readyState === 'complete') { const t = setTimeout(entrar, 300); return () => clearTimeout(t); }
+    let t; const alCargar = () => { t = setTimeout(entrar, 300); };
+    window.addEventListener('load', alCargar, { once: true });
+    return () => { window.removeEventListener('load', alCargar); clearTimeout(t); };
+  }, [src]);
+  return <video ref={ref} muted loop playsInline preload="none" poster={poster} style={style} />;
 }
 
 // Shared data + placeholder SVG helpers for Maderas Montoya rediseño

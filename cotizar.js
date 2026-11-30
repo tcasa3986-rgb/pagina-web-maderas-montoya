@@ -30,7 +30,7 @@
       throw error;
     } finally { clearTimeout(timeout); }
   };
-  let overlay, panel, returnFocus, savedOverflow, note = '', pending = false, generation = 0;
+  let overlay, panel, returnFocus, savedOverflow, note = '', pending = false, inflight = false, generation = 0;
   const fields = [['cantidad', '¿Cuántas estibas, más o menos?', 'text'], ['ciudad', 'Ciudad', 'text'], ['nombre', 'Tu nombre', 'text'], ['telefono', 'WhatsApp o teléfono', 'tel'], ['empresa', 'Empresa (opcional)', 'text']];
   function close() {
     if (!overlay || overlay.hidden) return;
@@ -82,6 +82,8 @@
     form.elements.cantidad.value = options.cantidad || '';
     form.addEventListener('submit', async e => {
       e.preventDefault(); if (pending) return;
+      // Si cerraron y reabrieron el panel mientras la solicitud anterior sigue viajando, no se manda otra igual.
+      if (inflight) { panel.querySelector('.mm-quote-status').textContent = 'Estamos guardando tu solicitud anterior. Espera un momento.'; return; }
       const data = Object.fromEntries(new FormData(form)); let firstError;
       for (const key of ['nombre', 'telefono', 'ciudad']) {
         const message = !data[key].trim() ? ({ nombre: 'Escribe tu nombre.', telefono: 'Escribe tu WhatsApp o teléfono.', ciudad: 'Escribe tu ciudad.' }[key]) : key === 'telefono' && data[key].replace(/\D/g, '').length < 7 ? 'Escribe un teléfono con al menos 7 dígitos.' : '';
@@ -97,7 +99,7 @@
       if (data.canal === 'whatsapp') {
         try { const popup = window.open(wa, '_blank'); if (popup) { popup.opener = null; opened = true; } } catch (_) { /* El enlace de respaldo sigue disponible. */ }
       }
-      pending = true; const current = generation;
+      pending = true; inflight = true; const current = generation;
       form.querySelectorAll('button').forEach(b => b.disabled = true);
       const status = panel.querySelector('.mm-quote-status'); status.textContent = 'Guardando tu solicitud…';
       try {
@@ -113,7 +115,7 @@
         const link = document.createElement('a'); link.href = wa; link.target = '_blank'; link.rel = 'noopener'; link.className = 'mm-quote-secondary'; link.textContent = 'Abrir WhatsApp'; status.append(link);
         form.querySelectorAll('button').forEach(b => b.disabled = false);
         status.tabIndex = -1; status.focus({ preventScroll: true }); status.scrollIntoView({ block: 'nearest', behavior: 'instant' });
-      } finally { if (current === generation) pending = false; }
+      } finally { inflight = false; if (current === generation) pending = false; }
     });
     overlay.hidden = false; document.body.style.overflow = 'hidden'; form.elements.servicio.focus();
   };
