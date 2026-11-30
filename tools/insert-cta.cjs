@@ -10,7 +10,7 @@ for (const dir of ['', 'blog']) {
     const target = path.join(root, dir, file);
     let html = fs.readFileSync(target, 'utf8');
     if (!html.includes('href="/cotizar.css')) html = html.replace('</head>', '  <link rel="stylesheet" href="/cotizar.css?v=16">\n  <script defer src="/cotizar.js?v=16"></script>\n</head>');
-    html = html.replace(/(?:cotizar\.(?:js|css))\?v=\d+/g, match => match.replace(/v=\d+/, 'v=15'));
+    html = html.replace(/(?:cotizar\.(?:js|css))\?v=\d+/g, match => match.replace(/v=\d+/, 'v=16'));
     html = html.replace(/<a href="[^"\n]*#cotizador" class="mm-nav-cta">Cotizar<\/a>/g, '<button type="button" data-cotizar="otro" class="mm-nav-cta">Cotizar</button>');
     const closingBlock = file === 'index.html' ? indexBlock : block;
     if (dir === 'blog' && html.includes('<!-- mm-cta-blog -->')) html = html.replace(/<!-- mm-cta-blog -->[\s\S]*?<\/section>/, closingBlock.trimEnd());

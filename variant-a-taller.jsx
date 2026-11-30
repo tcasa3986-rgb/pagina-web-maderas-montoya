@@ -415,7 +415,7 @@ function TallerCalculadora() {
               <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: tallerTheme.muted, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Estibas a reparar</span>
               <span style={{ fontFamily: 'Fraunces, serif', fontSize: 24, color: tallerTheme.ink }}>{cantidad}</span>
             </div>
-            <input type="range" min="20" max="2000" step="10" value={cantidad}
+            <input type="range" aria-label="Cantidad de estibas al mes" min="20" max="2000" step="10" value={cantidad}
               onChange={e => setCantidad(+e.target.value)}
               style={{ width: '100%', accentColor: tallerTheme.accent }} />
           </div>
@@ -425,7 +425,7 @@ function TallerCalculadora() {
               <span style={{ fontFamily: 'JetBrains Mono, monospace', fontSize: 11, color: tallerTheme.muted, letterSpacing: '0.1em', textTransform: 'uppercase' }}>Precio estiba nueva</span>
               <span style={{ fontFamily: 'Fraunces, serif', fontSize: 24, color: tallerTheme.ink }}>${precioNueva.toLocaleString('es-CO')}</span>
             </div>
-            <input type="range" min="25000" max="80000" step="1000" value={precioNueva}
+            <input type="range" aria-label="Precio de una estiba nueva en pesos" min="25000" max="80000" step="1000" value={precioNueva}
               onChange={e => setPrecioNueva(+e.target.value)}
               style={{ width: '100%', accentColor: tallerTheme.accent }} />
           </div>
@@ -820,7 +820,7 @@ function TallerBlog() {
       {/* Grid — tablet y desktop */}
       <div className="mm-blog-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24 }}>
         {articulos.slice(0, 4).map((a, i) => (
-          <a key={i} href={a.url} style={{ textDecoration: 'none', color: 'inherit' }}>
+          <a key={i} href={a.url} aria-label={a.t} style={{ textDecoration: 'none', color: 'inherit' }}>
             <article className="mm-card-lift" style={{ background: tallerTheme.bg, padding: 0, border: `1px solid ${tallerTheme.line2}`, cursor: 'pointer', height: '100%' }}>
               {a.img ? (
                 <div style={{ aspectRatio: '4/3', overflow: 'hidden', background: tallerTheme.bg3 }}>
@@ -844,7 +844,7 @@ function TallerBlog() {
       {/* Lista compacta — solo móvil */}
       <div className="mm-blog-list" style={{ display: 'none', flexDirection: 'column' }}>
         {articulos.slice(0, 4).map((a, i) => (
-          <a key={i} href={a.url} style={{ textDecoration: 'none', color: 'inherit' }}>
+          <a key={i} href={a.url} aria-label={a.t} style={{ textDecoration: 'none', color: 'inherit' }}>
             <div style={{ display: 'flex', gap: 12, alignItems: 'center', padding: '12px 0', borderBottom: `1px solid ${tallerTheme.line2}` }}>
               {a.img ? (
                 <picture style={{ flexShrink: 0, width: 72, height: 72, display: 'block', overflow: 'hidden', borderRadius: 2 }}>
@@ -1111,7 +1111,7 @@ function TallerFormLargo() {
 function TallerWhatsAppFloat() {
   const [hover, setHover] = React.useState(false);
   return (
-    <a className="mm-whatsapp-float" href="https://wa.me/573016302712?text=Hola%20Maderas%20Montoya%2C%20quiero%20cotizar"
+    <a className="mm-whatsapp-float" aria-label="Escribir por WhatsApp a Maderas Montoya" href="https://wa.me/573016302712?text=Hola%20Maderas%20Montoya%2C%20quiero%20cotizar"
        target="_blank" rel="noopener"
        onMouseEnter={() => setHover(true)} onMouseLeave={() => setHover(false)}
        style={{
@@ -1373,6 +1373,7 @@ function VariantTaller() {
       <GlobalStyles />
       {/* VideoBackdrop movido a index.html para compatibilidad movil */}
       <TallerNav />
+      <main>
       <TallerHero />
       <TallerClientes />
       <TallerServicios />
@@ -1387,6 +1388,7 @@ function VariantTaller() {
       <TallerFormLargo />
       <TallerFaq />
       <TallerUbicacion />
+      </main>
       <TallerFooter />
       <TallerWhatsAppFloat />
     </div>
