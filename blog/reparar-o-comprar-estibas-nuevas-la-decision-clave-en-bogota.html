@@ -50,6 +50,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="blog.css" />
+  <link rel="stylesheet" href="/cotizar.css?v=15">
+  <script defer src="/cotizar.js?v=15"></script>
 </head>
 <body>
   <nav class="mm-nav" aria-label="Principal">
@@ -62,7 +64,7 @@
         <a href="./">Blog</a>
         <a href="../index.html#contacto">Contacto</a>
       </div>
-      <a href="../index.html#cotizador" class="mm-nav-cta">Cotizar</a>
+      <button type="button" data-cotizar="otro" class="mm-nav-cta">Cotizar</button>
     </div>
   </nav>
   <nav class="mm-crumbs" aria-label="Migas de pan">
@@ -121,5 +123,14 @@
 <p>En <strong>Maderas Montoya</strong>, ofrecemos servicios de reparación, compra y reciclaje de estibas de madera. Si deseas una cotización o más información, no dudes en contactarnos al <strong>+57 301 630 2712</strong>. Estamos aquí para ayudarte a optimizar tus operaciones logísticas y ser parte de tu éxito empresarial.</p>
     <p style="margin-top:32px"><strong>¿Necesitas reparar, comprar o vender estibas en Bogotá o Cundinamarca?</strong> Escríbenos por WhatsApp al <a href="https://wa.me/573016302712">+57 301 630 2712</a> o <a href="../index.html#cotizador">solicita tu cotización gratis</a>.</p>
   </article>
+<!-- mm-cta-blog -->
+<section class="mm-cta-blog" aria-label="Cotiza tu inventario">
+  <h2>Hablemos de tus estibas.</h2>
+  <p>Cuéntanos qué necesitas y revisamos tu inventario real. La cotización no tiene costo.</p>
+  <button class="mm-quote-primary" data-cotizar="otro">Cotizar</button>
+  <a href="https://wa.me/573016302712?text=Hola%20Maderas%20Montoya%2C%20quiero%20cotizar%20mis%20estibas" target="_blank" rel="noopener">WhatsApp</a> ·
+  <a href="tel:+573016302712">301 630 2712</a>
+</section>
+
 </body>
 </html>
